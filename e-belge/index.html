@@ -15,7 +15,7 @@
 <body>
 <p id="m">YAY e-Belge açılıyor…</p>
 <script>
-// Önce ana sunucu (YAY1) denenir; 5 sn içinde yanıt vermezse yedek sunucuya geçilir.
+// Önce ana sunucu (YAY1) denenir; 10 sn içinde yanıt vermezse yedek sunucuya geçilir.
 var ANA = "https://yay1.tail0bece5.ts.net/";
 var YEDEK = "https://yay-yedek.tail0bece5.ts.net/";
 
@@ -27,7 +27,7 @@ function dene(adres, sure) {
     .catch(function () { clearTimeout(t); return false; });
 }
 
-dene(ANA, 5000).then(function (ok) {
+dene(ANA, 10000).then(function (ok) {
   if (ok) return location.replace(ANA);
   document.getElementById("m").textContent = "Ana sunucuya ulaşılamadı, yedek sunucu açılıyor…";
   return dene(YEDEK, 8000).then(function (ok2) {
