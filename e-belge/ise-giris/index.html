@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>YAY e-Belge · İşe Giriş Bildirimi</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1b1f24; background: #fff; }
+  p { text-align: center; padding: 16px; }
+  a { color: #0b376f; font-weight: 600; }
+</style>
+</head>
+<body>
+<p id="m">İşe giriş bildirimi açılıyor…</p>
+<script>
+// Bildirim yalnız ana sunucudan (YAY1) gönderilebilir; yedek sunucu salt okunurdur.
+var ANA = "https://yay1.tail0bece5.ts.net/";
+var c = new AbortController();
+var t = setTimeout(function () { c.abort(); }, 10000);
+fetch(ANA + "api/saglik", { cache: "no-store", signal: c.signal })
+  .then(function (y) { clearTimeout(t); return y.ok; })
+  .catch(function () { clearTimeout(t); return false; })
+  .then(function (ok) {
+    if (ok) return location.replace(ANA + "ise-giris");
+    document.getElementById("m").innerHTML = 'Sunucuya şu an ulaşılamıyor. Lütfen biraz sonra tekrar deneyin ' +
+      'ya da işe giriş bilgilerini büromuza e-postayla iletin.<br><a href="' + ANA + 'ise-giris">Tekrar dene</a>';
+  });
+</script>
+<noscript><p><a href="https://yay1.tail0bece5.ts.net/ise-giris">İşe giriş bildirimini açmak için dokunun</a></p></noscript>
+</body>
+</html>
