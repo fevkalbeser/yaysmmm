@@ -56,7 +56,8 @@
 
 (function(){
   var d=document,root=d.documentElement,h=d.querySelector('.top');
-  function onScroll(){h.classList.toggle('solid',!h.classList.contains('ic')||window.scrollY>40)}
+  function onScroll(){h.classList.toggle('solid',!h.classList.contains('ev')||window.scrollY>40);var y=window.scrollY,w=document.querySelector('.wa');if(w&&Math.abs(y-son)>6){w.classList.toggle('gizli',y>son&&y>120);son=y}}
+  var son=0;
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   function setLang(l){
@@ -76,7 +77,7 @@
   b.addEventListener('click',function(){menu(!h.classList.contains('open'))});
   m.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){menu(false);b.focus()}});
-  window.matchMedia('(min-width:901px)').addEventListener('change',function(){menu(false)});
+  window.matchMedia('(min-width:60.01rem)').addEventListener('change',function(){menu(false)});
   d.querySelectorAll('.dahasi').forEach(function(x){x.addEventListener('click',function(){x.previousElementSibling.classList.remove('az')})});
 
   d.getElementById('yr').textContent=new Date().getFullYear();
@@ -86,24 +87,11 @@
       lb.querySelector('img').src=el.dataset.big;lb.querySelector('img').alt=lb.querySelector('.cap').textContent=el.dataset.cap;lb.showModal()})});
     lb.addEventListener('click',function(){lb.close()})}
 
-  /* hizmet dizini: ortadaki ya da üzerine gelinen satırın görseli */
-  var st=d.querySelector('.stage');
-  if(st&&'IntersectionObserver' in window){
-    var rows=[].slice.call(d.querySelectorAll('.dizin li')),im=st.querySelectorAll('img'),uz=false;
-    function sec(i){rows.forEach(function(r,k){r.classList.toggle('acik',k===i);im[k].classList.toggle('on',k===i)})}
-    var io=new IntersectionObserver(function(es){if(uz)return;es.forEach(function(e){if(e.isIntersecting)sec(rows.indexOf(e.target))})},{rootMargin:'-48% 0px -48% 0px'});
-    rows.forEach(function(r,i){io.observe(r);
-      r.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){uz=true;sec(i)}});
-      r.addEventListener('pointerleave',function(){uz=false});
-      r.addEventListener('focusin',function(){sec(i)})});
-    sec(0);
-  }
-
   /* açılış: ilk girişte gün ışığı bir kez gelir; sonra yalnız havuzun suyu kıpırdar */
   var sh=d.querySelector('.sahne');
   if(sh){
     var gun=sh.querySelector('.gun'),hazir=function(g){return g.decode?g.decode().catch(function(){}):Promise.resolve()};
-    var genis=window.matchMedia('(min-width:901px),(orientation:landscape)').matches;
+    var genis=window.matchMedia('(min-width:60.01rem),(orientation:landscape)').matches;
     if(root.classList.contains('dogus')){
       var sf=new Image();sf.alt='';sf.src='assets/gun/safak-'+(sh.offsetWidth*Math.min(devicePixelRatio||1,2)>1700?2400:1600)+'.avif';
       hazir(sf).then(function(){if(!sf.naturalWidth){root.classList.remove('dogus');return}
